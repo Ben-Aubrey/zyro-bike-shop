@@ -1,6 +1,6 @@
 # ZYRO — electric bikes
 
-A single-page-per-section marketing site for ZYRO, a fictional electric-bike maker in
+A multi-page marketing site for ZYRO, a fictional electric-bike maker in
 Rotterdam. Look: black and gold, large type, quiet motion. Tagline: "Silent power. Open
 road."
 
