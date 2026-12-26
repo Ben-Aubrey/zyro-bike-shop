@@ -1,0 +1,7 @@
+node_modules/
+dist/
+shots/
+.freebuff/
+*.mp4
+*.log
+.DS_Store

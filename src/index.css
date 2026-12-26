@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0c0c0a;
+  --color-ink-soft: #16160f;
+  --color-gold: #ffd400;
+  --color-gold-soft: #ffe873;
+  --color-amber: #a88600;
+  --color-paper: #f3f0e6;
+
+  --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #f2f0e8;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--color-gold);
+  padding: 0.6rem 1rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- motion ---------- */
+
+.anim-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.marquee-track {
+  animation: zyro-marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes zyro-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: zyro-page 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes zyro-page {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-in {
+  animation: zyro-card 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes zyro-card {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.float-slow {
+  animation: zyro-float 7s ease-in-out infinite;
+}
+
+@keyframes zyro-float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    110deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  transform: translateX(130%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .page-enter,
+  .card-in,
+  .float-slow,
+  .shine::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
