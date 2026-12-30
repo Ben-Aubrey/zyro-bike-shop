@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { brand } from '../lib/data'
 import { Arrow } from './Arrow'
 import Search from './Search'
+import Logo from './Logo'
 
 const links = [
   { to: '/bikes', label: 'Bikes' },
@@ -60,10 +61,10 @@ export default function Nav() {
 
         <Link
           to="/"
-          className="group font-display text-lg tracking-[0.28em] text-gold transition hover:tracking-[0.34em] md:text-xl"
+          className="group transition hover:opacity-80"
           aria-label={`${brand.name} home`}
         >
-          {brand.name}
+          <Logo markClass="h-7 w-7 md:h-8 md:w-8" textClass="text-lg md:text-xl" />
         </Link>
 
         <div className="flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.24em] text-white/70">

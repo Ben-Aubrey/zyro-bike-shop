@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { brand } from '../lib/data'
+import Logo from './Logo'
 
 const columns = [
   {
@@ -35,7 +36,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1500px] px-5 py-14 md:px-10 md:py-20">
         <div data-anim="stagger" className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <p className="font-display text-2xl tracking-[0.24em] text-gold">{brand.name}</p>
+            <Logo markClass="h-9 w-9" textClass="text-2xl tracking-[0.24em]" />
             <p className="mt-4 max-w-[34ch] text-[13px] leading-relaxed text-white/55">
               Electric bikes built in {brand.city}. Quiet power, standard parts and a frame that
               lasts ten years.
