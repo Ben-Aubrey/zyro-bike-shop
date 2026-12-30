@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom'
-import { useMemo } from 'react'
-import { renderBikeImage } from '../lib/stills'
 import { Arrow } from './Arrow'
 
 export default function BikeCard({ bike }) {
-  const image = useMemo(
-    () => renderBikeImage({ frameColor: bike.frameColor, angle: bike.angle }),
-    [bike.frameColor, bike.angle],
-  )
+  const image = `/img/bikes/${bike.id}.jpg`
 
   return (
     <Link
@@ -18,7 +13,7 @@ export default function BikeCard({ bike }) {
         <img
           src={image}
           alt={`${bike.name} electric bike`}
-          className="h-full w-full object-contain p-2 transition duration-700 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
+          className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
         />
         <span
           className="pointer-events-none absolute right-3 bottom-3 flex h-8 w-8 translate-y-2 items-center justify-center rounded-full bg-gold text-ink opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100"

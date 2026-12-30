@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { renderBikeImage } from '../lib/stills'
 import { Arrow, Chevron } from './Arrow'
 import { showcaseModels } from '../lib/data'
 
@@ -13,13 +12,7 @@ export default function Showcase() {
   const [index, setIndex] = useState(0)
   const model = showcaseModels[index]
 
-  const images = useMemo(
-    () =>
-      showcaseModels.map((item) =>
-        renderBikeImage({ frameColor: item.frameColor, angle: item.angle }),
-      ),
-    [],
-  )
+  const images = showcaseModels.map((item) => `/img/bikes/${item.id}.jpg`)
 
   useEffect(() => {
     const context = gsap.context(() => {
@@ -94,7 +87,7 @@ export default function Showcase() {
                 key={model.id}
                 src={images[index]}
                 alt={`${model.name} electric bike, side view`}
-                className="card-in relative h-full w-full object-contain p-4"
+                className="card-in relative h-full w-full object-cover"
               />
             </div>
 

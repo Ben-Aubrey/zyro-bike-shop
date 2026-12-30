@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import BikeCanvas from './BikeCanvas'
 import { Arrow, Chevron } from './Arrow'
 import { brand, heroModels } from '../lib/data'
 
@@ -14,7 +13,6 @@ export default function Hero() {
   const barRef = useRef(null)
   const progressRef = useRef(0)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
 
   const model = heroModels[index]
   const previous = heroModels[Math.max(0, index - 1)]
@@ -82,12 +80,18 @@ export default function Hero() {
         </h1>
         <div className="pointer-events-none absolute top-[46vh] left-0 z-10 h-64 w-64 -translate-x-1/3 rounded-full bg-gold/10 blur-3xl" />
 
-        <BikeCanvas
-          progressRef={progressRef}
-          color={model.frameColor}
-          paused={paused}
-          className="absolute inset-0 z-20 h-full w-full"
-        />
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-4 md:justify-end md:p-10">
+          {heroModels.map((item, itemIndex) => (
+            <img
+              key={item.id}
+              src={`/img/bikes/${item.id}.jpg`}
+              alt={`${item.name} electric bike`}
+              className={`absolute h-auto w-[92vw] max-w-[640px] object-contain object-center mix-blend-lighten transition-opacity duration-700 ease-out md:w-[52vw] md:max-w-[760px] md:-translate-x-[3vw] ${
+                itemIndex === index ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+        </div>
 
         {/* year markers */}
         <div className="pointer-events-none absolute bottom-[24vh] left-0 z-20 flex w-10 justify-center md:w-16">
@@ -146,17 +150,6 @@ export default function Hero() {
               <Chevron className="h-3 w-3" />
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-white/45 transition hover:text-gold"
-            aria-pressed={paused}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3" aria-hidden="true">
-              {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zM14 5h4v14h-4z" />}
-            </svg>
-            {paused ? 'Play' : 'Pause'}
-          </button>
         </div>
       </div>
     </section>

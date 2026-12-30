@@ -7,7 +7,6 @@ import Marquee from '../components/Marquee'
 import SplitText from '../components/SplitText'
 import { Arrow } from '../components/Arrow'
 import { bikes, brand, stories } from '../lib/data'
-import { renderBikeImage } from '../lib/stills'
 
 const pillars = [
   ['10 years', 'Frame warranty on every model, in writing.'],
@@ -19,18 +18,9 @@ const pillars = [
 export default function Home() {
   const featured = useMemo(() => bikes.slice(0, 3), [])
 
-  const whyImage = useMemo(
-    () => renderBikeImage({ frameColor: bikes[0].frameColor, angle: bikes[0].angle }),
-    [],
-  )
+  const whyImage = `/img/bikes/${bikes[0].id}.jpg`
 
-  const storyImages = useMemo(
-    () =>
-      stories.slice(0, 2).map((story, i) =>
-        renderBikeImage({ frameColor: bikes[i].frameColor, angle: bikes[i].angle }),
-      ),
-    [],
-  )
+  const storyImages = stories.slice(0, 2).map((_, i) => `/img/bikes/${bikes[i].id}.jpg`)
 
   return (
     <div>
@@ -120,7 +110,7 @@ export default function Home() {
               <img
                 src={whyImage}
                 alt={`${bikes[0].name} electric bike`}
-                className="float-slow relative h-full w-full object-contain p-6 md:p-9"
+                className="float-slow relative aspect-[4/3] h-full w-full object-cover"
               />
               <div className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-4 md:inset-x-7">
                 <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">
@@ -189,7 +179,7 @@ export default function Home() {
                     src={storyImages[index]}
                     alt=""
                     aria-hidden="true"
-                    className="h-full w-full object-contain p-3 transition duration-700 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
+                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
                   />
                   <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/40 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-white/70 backdrop-blur-sm">
                     {story.category}

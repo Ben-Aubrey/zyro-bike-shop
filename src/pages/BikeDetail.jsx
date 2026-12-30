@@ -1,21 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import BikeCard from '../components/BikeCard'
 import SplitText from '../components/SplitText'
 import { Arrow } from '../components/Arrow'
-import { renderBikeImage } from '../lib/stills'
 import { bikes } from '../lib/data'
 
 export default function BikeDetail() {
   const { slug } = useParams()
   const bike = bikes.find((item) => item.id === slug)
-  const [colorIndex, setColorIndex] = useState(0)
-
-  const image = useMemo(() => {
-    if (!bike) return ''
-    const color = bike.colors[colorIndex]?.value || bike.frameColor
-    return renderBikeImage({ frameColor: color, angle: bike.angle })
-  }, [bike, colorIndex])
+  const image = bike ? `/img/bikes/${bike.id}.jpg` : ''
 
   const related = useMemo(
     () => (bike ? bikes.filter((item) => item.id !== bike.id).slice(0, 3) : []),
@@ -55,32 +48,29 @@ export default function BikeDetail() {
               key={image}
               src={image}
               alt={`${bike.name} electric bike`}
-              className="card-in h-full w-full object-contain p-4"
+              className="card-in h-full w-full object-cover"
             />
             <span className="absolute top-4 left-4 rounded-full border border-white/15 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-white/60">
               {bike.tag}
             </span>
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              {bike.colors.map((color, index) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  onClick={() => setColorIndex(index)}
-                  aria-label={color.name}
-                  aria-pressed={index === colorIndex}
-                  className={`h-7 w-7 rounded-full border transition duration-300 hover:scale-110 ${
-                    index === colorIndex ? 'scale-110 border-gold' : 'border-white/20 hover:border-white/50'
-                  }`}
-                  style={{ backgroundColor: color.value }}
-                />
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+              Shown in {bike.colors.find((c) => c.value === bike.frameColor)?.name || bike.colors[0].name}
+            </p>
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {bike.colors.map((color) => (
+                <li key={color.name} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/55">
+                  <span
+                    className="h-3.5 w-3.5 rounded-full border border-white/25"
+                    style={{ backgroundColor: color.value }}
+                    aria-hidden="true"
+                  />
+                  {color.name}
+                </li>
               ))}
-            </div>
-            <span key={colorIndex} className="page-enter text-[10px] uppercase tracking-[0.2em] text-white/40">
-              {bike.colors[colorIndex]?.name}
-            </span>
+            </ul>
           </div>
         </div>
 

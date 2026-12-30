@@ -44,8 +44,6 @@ src/
   index.css            Tailwind import, theme tokens, motion classes
   lib/data.js          all bikes, stories, FAQs, brand details
   lib/search.js        search index built from data.js, searchSite()
-  lib/bike.js          Three.js bike model
-  lib/stills.js        cached bike renders
   components/          Nav, Footer, Search, Hero, Showcase, BikeCard, Motion, ...
   pages/               one file per route
 ```
